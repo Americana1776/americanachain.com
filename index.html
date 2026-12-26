@@ -19,8 +19,9 @@ code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <style>
+@media (max-width: 760px){ .live-tiles{grid-template-columns:repeat(2,minmax(0,1fr)) !important} }
 @media (max-width: 600px){
-  .live-tiles p[id]{font-size:24px !important}
+  .live-tiles p[id]{font-size:22px !important;white-space:normal !important}
   .live-table{font-size:13px !important}
   .live-table th,.live-table td{padding-left:6px !important;padding-right:6px !important}
   .live-table th:first-child,.live-table td:first-child{padding-left:0 !important}
@@ -72,13 +73,13 @@ AMERICANA
 </div>
 <p id="live-updated" aria-live="polite" style="margin: 0; font-size: 14px; color: #4A5A70">Loading…</p>
 </div>
-<div class="live-tiles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
-<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Block height</p><p id="live-height" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
-<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Network speed</p><p id="live-hashrate" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
-<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Average block time</p><p id="live-blocktime" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p><p style="margin: 2px 0 0; font-size: 12px; color: #4A5A70">last 20 blocks · target 10 min</p></div>
-<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">AMRC mined so far</p><p id="live-supply" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
-<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Miners, last day</p><p id="live-miners" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p><p style="margin: 2px 0 0; font-size: 12px; color: #4A5A70">addresses that found a block</p></div>
-<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Last block</p><p id="live-lastblock" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
+<div class="live-tiles" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Block height</p><p id="live-height" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; white-space: nowrap">—</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Network speed</p><p id="live-hashrate" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; white-space: nowrap">—</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Average block time</p><p id="live-blocktime" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; white-space: nowrap">—</p><p style="margin: 2px 0 0; font-size: 12px; color: #4A5A70">last 20 blocks · target 10 min</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">AMRC mined so far</p><p id="live-supply" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; white-space: nowrap">—</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Miners, last day</p><p id="live-miners" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; white-space: nowrap">—</p><p style="margin: 2px 0 0; font-size: 12px; color: #4A5A70">addresses that found a block</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Last block</p><p id="live-lastblock" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; white-space: nowrap">—</p></div>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px">Recent blocks</h3>
@@ -235,7 +236,7 @@ build/bin/americana-cli getblockchaininfo</pre>
 <footer style="background: #0E1A2B; color: #AEB8C7; padding: 40px 24px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
 <span style="font-family: Archivo, sans-serif; font-weight: 800; color: #FFFFFF; font-size: 16px; letter-spacing: 0.02em">AMERICANA</span>
-<span>Built on Bitcoin Core, by the Bitcoin Core developers. Released under the MIT license.</span>
+<span>Built on Bitcoin Core's open-source code (MIT license). Not affiliated with the Bitcoin Core project.</span>
 <span>Cryptocurrency carries risk. Not financial advice.</span>
 </div>
 </footer>
