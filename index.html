@@ -18,6 +18,16 @@ a{color:#0E1A2B}a:hover{color:#B22234}
 code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+<style>
+@media (max-width: 600px){
+  .live-tiles p[id]{font-size:24px !important}
+  .live-table{font-size:13px !important}
+  .live-table th,.live-table td{padding-left:6px !important;padding-right:6px !important}
+  .live-table th:first-child,.live-table td:first-child{padding-left:0 !important}
+  .live-table th:nth-child(5),.live-table td:nth-child(5){display:none}
+  .live-table td:nth-child(3){font-size:11px !important}
+}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0E1A2B; background: #FFFFFF; line-height: 1.55">
@@ -29,6 +39,7 @@ code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
 AMERICANA
 </a>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="#live" style="color: #D6DCE5; text-decoration: none; padding: 10px 0">Live</a>
 <a href="#how" style="color: #D6DCE5; text-decoration: none; padding: 10px 0">How it works</a>
 <a href="#mine" style="color: #D6DCE5; text-decoration: none; padding: 10px 0">Mine</a>
 <a href="#node" style="color: #D6DCE5; text-decoration: none; padding: 10px 0">Run a node</a>
@@ -40,14 +51,50 @@ AMERICANA
 <section id="top" style="background: #0E1A2B; color: #FFFFFF; padding: 72px 24px 96px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <div style="align-self: flex-start; display: flex; align-items: center; gap: 8px; border: 1px solid #3A4A63; border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #D6DCE5">
-<span style="width: 8px; height: 8px; border-radius: 50%; background: #4ADE80"></span>
-Test network running · Main network launching December 24, 2026 · 12:00 PM PST
+<span id="hero-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #4ADE80"></span>
+<span id="hero-status">Main network live since December 24, 2026</span>
 </div>
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 80%; font-weight: 900; font-size: clamp(44px, 7vw, 92px); line-height: 0.98; letter-spacing: -0.01em; max-width: 900px">Bitcoin's rules. New coins every year, forever.</h1>
 <p style="margin: 0; font-size: 20px; color: #D6DCE5; max-width: 680px">Americana (AMRC) is an open-source cryptocurrency built on Bitcoin Core. It keeps Bitcoin's 10-minute blocks and halvings, then settles on a permanent reward of 1 AMRC per block, so miners are always paid to secure the network.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a href="#mine" style="background: #B22234; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 8px">Start mining</a>
 <a href="#how" style="border: 1px solid #5A6B85; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 8px">How it works</a>
+</div>
+</div>
+</section>
+
+<section id="live" style="padding: 72px 24px; background: #F3F5F8">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #B22234">LIVE NETWORK</p>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05">Americana right now</h2>
+</div>
+<p id="live-updated" aria-live="polite" style="margin: 0; font-size: 14px; color: #4A5A70">Loading…</p>
+</div>
+<div class="live-tiles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Block height</p><p id="live-height" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Network speed</p><p id="live-hashrate" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Average block time</p><p id="live-blocktime" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p><p style="margin: 2px 0 0; font-size: 12px; color: #4A5A70">last 20 blocks · target 10 min</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">AMRC mined so far</p><p id="live-supply" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Miners, last day</p><p id="live-miners" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p><p style="margin: 2px 0 0; font-size: 12px; color: #4A5A70">addresses that found a block</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 20px"><p style="margin: 0; font-size: 13px; color: #4A5A70; font-weight: 600">Last block</p><p id="live-lastblock" style="margin: 6px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px">—</p></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px">Recent blocks</h3>
+<div style="overflow-x: auto">
+<table class="live-table" style="width: 100%; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left; color: #4A5A70; font-size: 13px">
+<th scope="col" style="padding: 8px 12px 8px 0; font-weight: 600">Block</th>
+<th scope="col" style="padding: 8px 12px; font-weight: 600">Found</th>
+<th scope="col" style="padding: 8px 12px; font-weight: 600">Miner address</th>
+<th scope="col" style="padding: 8px 12px; font-weight: 600">How</th>
+<th scope="col" style="padding: 8px 0 8px 12px; font-weight: 600; text-align: right">Reward</th>
+</tr></thead>
+<tbody id="live-blocks"><tr><td colspan="5" style="padding: 12px 0; color: #4A5A70">Loading…</td></tr></tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4A5A70">"Pool" blocks were found through pool.americanachain.com and pay 93% to the miner and 7% to the pool. "Solo" blocks were mined with the miner's own node.</p>
 </div>
 </div>
 </section>
@@ -62,7 +109,7 @@ Test network running · Main network launching December 24, 2026 · 12:00 PM PST
 <div style="border: 1px solid #DCE1E8; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-size: 14px; color: #4A5A70; font-weight: 600">Block time</p>
 <p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 34px">10 minutes</p>
-<p style="margin: 0; font-size: 15px; color: #4A5A70">Difficulty adjusts every 2,016 blocks, just like Bitcoin.</p>
+<p style="margin: 0; font-size: 15px; color: #4A5A70">Difficulty adjusts after every block, so blocks stay near 10 minutes as miners come and go.</p>
 </div>
 <div style="border: 1px solid #DCE1E8; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-size: 14px; color: #4A5A70; font-weight: 600">Starting reward</p>
@@ -126,11 +173,11 @@ Test network running · Main network launching December 24, 2026 · 12:00 PM PST
   -o stratum+tcp://pool.americanachain.com:3333 \
   -u YOUR_AMRC_ADDRESS.rig1 -p x</pre>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<div style="background: #16243A; border-radius: 10px; padding: 16px"><p style="margin: 0; font-size: 13px; color: #AEB8C7">Miners online</p><p style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px">—</p></div>
-<div style="background: #16243A; border-radius: 10px; padding: 16px"><p style="margin: 0; font-size: 13px; color: #AEB8C7">Blocks found</p><p style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px">—</p></div>
-<div style="background: #16243A; border-radius: 10px; padding: 16px"><p style="margin: 0; font-size: 13px; color: #AEB8C7">Difficulty</p><p style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px">—</p></div>
+<div style="background: #16243A; border-radius: 10px; padding: 16px"><p style="margin: 0; font-size: 13px; color: #AEB8C7">Miners on pool now</p><p id="pool-miners" style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px">—</p></div>
+<div style="background: #16243A; border-radius: 10px; padding: 16px"><p style="margin: 0; font-size: 13px; color: #AEB8C7">Pool blocks, last day</p><p id="pool-blocks" style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px">—</p></div>
+<div style="background: #16243A; border-radius: 10px; padding: 16px"><p style="margin: 0; font-size: 13px; color: #AEB8C7">Difficulty</p><p id="pool-diff" style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px">—</p></div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #AEB8C7">Live pool stats appear here at launch.</p>
+<p id="pool-note" style="margin: 0; font-size: 13px; color: #AEB8C7">Loading live pool stats…</p>
 </div>
 </div>
 <p style="margin: 0; font-size: 15px; color: #AEB8C7">Prefer no fee? Run your own node and mine to it directly. The pool is optional.</p>
@@ -143,7 +190,7 @@ Test network running · Main network launching December 24, 2026 · 12:00 PM PST
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #B22234">RUN A NODE</p>
 <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.05">Verify every block yourself.</h2>
 <p style="margin: 0; font-size: 17px; color: #33435A">A node keeps a full copy of the Americana blockchain and checks every rule on its own. The more people run one, the stronger the network. Americana builds on macOS and Linux exactly like Bitcoin Core.</p>
-<a href="https://github.com/Americana1776/americana" style="align-self: flex-start; background: #0E1A2B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 8px">Source code on GitHub (at launch)</a>
+<a href="https://github.com/Americana1776/americana" style="align-self: flex-start; background: #0E1A2B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 8px">Source code on GitHub</a>
 </div>
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <pre style="margin: 0; background: #0E1A2B; border-radius: 10px; padding: 22px; font-size: 14px; color: #E6EBF2; overflow-x: auto; white-space: pre"># macOS: brew install cmake boost capnp
@@ -194,5 +241,94 @@ build/bin/americana-cli getblockchaininfo</pre>
 </footer>
 
 </div>
+<script>
+(function () {
+  var URL_STATS = "https://pool.americanachain.com/stats.json";
+  var REFRESH_MS = 60000;
+  var data = null, fetchedAt = 0, failed = false;
+
+  function $(id) { return document.getElementById(id); }
+  function set(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function num(n) { return Number(n).toLocaleString("en-US"); }
+  function speed(h) {
+    if (h == null) return "—";
+    var u = ["H/s", "kH/s", "MH/s", "GH/s", "TH/s"], i = 0;
+    while (h >= 1000 && i < u.length - 1) { h /= 1000; i++; }
+    return (h >= 100 ? h.toFixed(0) : h.toFixed(1)) + " " + u[i];
+  }
+  function ago(sec) {
+    if (sec < 0) sec = 0;
+    if (sec < 60) return Math.round(sec) + " s ago";
+    if (sec < 3600) return Math.round(sec / 60) + " min ago";
+    if (sec < 86400) return Math.round(sec / 3600) + " h ago";
+    return Math.round(sec / 86400) + " d ago";
+  }
+  function minutes(sec) { return sec == null ? "—" : (sec / 60).toFixed(1) + " min"; }
+  function diff(d) { return d == null ? "—" : (d < 0.01 ? d.toPrecision(2) : num(Math.round(d * 1000) / 1000)); }
+  function nowSec() { return Date.now() / 1000; }
+
+  function render() {
+    var now = nowSec();
+    if (!data) {
+      set("live-updated", failed ? "Live stats are unavailable right now. Please try again later." : "Loading…");
+      set("pool-note", failed ? "Live pool stats are unavailable right now." : "Loading live pool stats…");
+      return;
+    }
+    var stale = now - data.updated > 300;
+    set("live-updated", (stale ? "Stats may be out of date · last updated " : "Updated ") + ago(now - data.updated));
+    set("hero-status", "Main network live · block " + num(data.height));
+    set("live-height", num(data.height));
+    set("live-hashrate", speed(data.network_hashrate));
+    set("live-blocktime", minutes(data.avg_block_seconds_last_20));
+    set("live-supply", num(Math.round(data.supply_amrc)));
+    set("live-miners", data.miners_last_day == null ? "—" : num(data.miners_last_day));
+    set("live-lastblock", data.last_block_time ? ago(now - data.last_block_time) : "—");
+
+    var tb = $("live-blocks");
+    if (tb) {
+      tb.textContent = "";
+      (data.recent_blocks || []).forEach(function (b) {
+        var tr = document.createElement("tr");
+        tr.style.borderTop = "1px solid #E6EAF0";
+        [["#" + num(b.height), "padding:10px 12px 10px 0;font-weight:600"],
+         [ago(now - b.time), "padding:10px 12px;color:#33435A"],
+         [b.miner, "padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:13px"],
+         [b.via === "pool" ? "Pool" : "Solo", "padding:10px 12px;color:" + (b.via === "pool" ? "#B22234" : "#33435A") + ";font-weight:600"],
+         [num(b.reward) + " AMRC", "padding:10px 0 10px 12px;text-align:right"]
+        ].forEach(function (c) {
+          var td = document.createElement("td");
+          td.textContent = c[0]; td.style.cssText = c[1]; tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+    }
+
+    var p = data.pool || {};
+    set("pool-miners", p.live && p.miners_online != null ? num(p.miners_online) : "—");
+    set("pool-blocks", p.blocks_last_day == null ? "—" : num(p.blocks_last_day));
+    set("pool-diff", diff(data.difficulty));
+    set("pool-note", p.live
+      ? "Live · pool found " + (p.share_last_day == null ? "—" : p.share_last_day) + "% of blocks in the last day · updated " + ago(now - data.updated)
+      : "Pool stats are temporarily unavailable. Network stats above are still live.");
+  }
+
+  function load() {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+    fetch(URL_STATS, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { data = j; failed = false; fetchedAt = Date.now(); })
+      .catch(function () { if (!data) failed = true; })
+      .then(function () { if (timer) clearTimeout(timer); render(); });
+  }
+
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
+  setInterval(render, 15000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && Date.now() - fetchedAt > REFRESH_MS) load();
+  });
+})();
+</script>
 </body>
 </html>
